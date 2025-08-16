@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Mini IMDb — SQL Analytics</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='main.css') }}">
+</head>
+<body>
+  <nav>
+    <h1>🎬 Mini IMDb — SQL Analytics</h1>
+    <a class="btn" href="{{ url_for('init_db') }}">Initialize / Reset DB</a>
+  </nav>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="flash-container">
+        {% for category, message in messages %}
+          <div class="flash {{ category }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <section class="card">
+    <form method="post">
+      <label for="query_id">Choose a query:</label>
+      <select name="query_id" id="query_id">
+        {% for q in queries %}
+          <option value="{{ q.id }}" {% if selected_id == q.id %}selected{% endif %}>{{ q.title }}</option>
+        {% endfor %}
+      </select>
+      <button class="btn" type="submit">Run</button>
+    </form>
+  </section>
+
+  {% if results_html %}
+    <section class="card">
+      <h2>Results</h2>
+      <div class="table-wrap">
+        {{ results_html|safe }}
+      </div>
+    </section>
+  {% endif %}
+
+  <footer>
+    <p>Built with Flask + SQLite</p>
+  </footer>
+</body>
+</html>
